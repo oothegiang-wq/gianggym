@@ -3,134 +3,146 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>GGym - Lịch Tập & AI Coach</title>
+  <title>GGym - Lịch Tập</title>
   <meta name="theme-color" content="#0b0f14" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="GGym" />
-  <link id="pwa-icon" rel="apple-touch-icon" />
-  <link id="pwa-manifest" rel="manifest" />
   <style>
-    :root{--bg:#0b0f14;--card:#131a22;--card2:#19232e;--text:#eef3f8;--muted:#8fa0b5;--accent:#22c55e;--blue:#38bdf8;--danger:#ef4444;--border:#243040}
+    :root{--bg:#0b0f14;--card:#131a22;--card2:#19232e;--text:#eef3f8;--muted:#8fa0b5;--accent:#22c55e;--danger:#ef4444;--border:#243040}
     *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-    body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
-    .wrap{max-width:540px;margin:0 auto;padding:14px 14px 92px}
-    .card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:16px;margin-bottom:12px}
-    .brand{display:flex;align-items:center;gap:12px}
-    .logo{width:48px;height:48px;border-radius:14px;background:linear-gradient(135deg,#16a34a,#065f46);display:grid;place-items:center;font-weight:900;font-size:13px;color:#fff;border:1px solid #4ade8055;flex-shrink:0}
-    h2,h3{margin:0}.muted{color:var(--muted);font-size:13px}
-    label{display:block;font-size:12px;color:var(--muted);margin:10px 0 4px}
-    input,select,button{width:100%;padding:11px 12px;border-radius:12px;font-size:14px;border:1px solid var(--border);background:var(--card2);color:var(--text)}
-    button{background:var(--accent);color:#04130a;font-weight:700;border:none;cursor:pointer;margin-top:10px}
+    body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);padding:14px}
+    .wrap{max-width:520px;margin:0 auto;padding-bottom:40px}
+    .head{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+    .logo{width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,#16a34a,#065f46);display:grid;place-items:center;font-weight:900;font-size:12px;color:#fff;flex-shrink:0}
+    .card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:14px;margin-bottom:12px}
+    .day-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+    .day-title{font-weight:700;font-size:16px}
+    .muted{color:var(--muted);font-size:13px}
+    input,button{border-radius:10px;font-size:14px;border:1px solid var(--border);background:var(--card2);color:var(--text);padding:10px}
+    button{cursor:pointer;font-weight:700;border:none;background:var(--accent);color:#04130a}
     button.sec{background:var(--card2);color:var(--text);border:1px solid var(--border)}
-    button.danger{background:var(--danger);color:#fff}
-    .row{display:flex;gap:8px}.row>*{flex:1}
-    .badge{display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;border-radius:50%;background:var(--blue);color:#fff;font-size:10px;font-weight:900;margin-left:5px;vertical-align:middle}
-    .pill{display:inline-block;padding:4px 10px;border-radius:999px;background:var(--card2);border:1px solid var(--border);font-size:12px;color:var(--muted)}
-    .hide{display:none!important}
-    .top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}
-    .item{padding:12px;background:var(--card2);border:1px solid var(--border);border-radius:12px;margin-top:8px}
-    .nav{position:fixed;bottom:0;left:0;right:0;background:rgba(11,15,20,.96);border-top:1px solid var(--border);display:flex;justify-content:center;padding:8px 8px calc(8px + env(safe-area-inset-bottom))}
-    .nav-in{display:flex;gap:4px;width:100%;max-width:540px}
-    .nav button{margin:0;padding:10px 4px;font-size:11px;background:transparent;color:var(--muted);border:1px solid transparent}
-    .nav button.active{background:var(--card2);color:var(--accent);border-color:var(--border)}
-    .err{color:#fca5a5;font-size:13px;margin-top:8px}
-    .ok{color:#4ade80;font-size:13px;margin-top:8px}
+    button.del{background:transparent;color:#fca5a5;border:1px solid #ef444444;padding:6px 10px;font-size:12px;width:auto}
+    .add-row{display:flex;gap:8px;margin-top:10px}
+    .add-row input{flex:1}
+    .add-row button{width:auto;padding:10px 14px}
+    .ex{display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--card2);border:1px solid var(--border);border-radius:10px;padding:10px;margin-top:8px}
+    .ex-left{display:flex;align-items:center;gap:10px;flex:1}
+    .ex-left input[type="checkbox"]{width:18px;height:18px;accent-color:var(--accent);margin:0;flex-shrink:0}
+    .done{text-decoration:line-through;color:var(--muted)}
+    .note{width:100%;margin-top:8px;font-size:13px}
   </style>
 </head>
 <body>
-  <div id="root" class="wrap"></div>
-  <nav id="nav" class="nav hide"><div class="nav-in" id="nav-in"></div></nav>
+  <div class="wrap">
+    <div class="head">
+      <div class="logo">GGym</div>
+      <div>
+        <div style="font-weight:800;font-size:18px">Lịch Tập GGym</div>
+        <div class="muted">Tự ghi bài tập & tự lưu trên máy</div>
+      </div>
+    </div>
+    <div id="list"></div>
+  </div>
+
   <script>
-    (function(){
-      const c=document.createElement("canvas");c.width=c.height=512;const ctx=c.getContext("2d");
-      const g=ctx.createLinearGradient(0,0,512,512);g.addColorStop(0,"#16a34a");g.addColorStop(1,"#064e3b");
-      ctx.fillStyle=g;ctx.beginPath();ctx.roundRect(0,0,512,512,110);ctx.fill();
-      ctx.fillStyle="#fff";ctx.font="900 132px -apple-system,sans-serif";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText("GGym",256,266);
-      const icon=c.toDataURL("image/png");
-      document.getElementById("pwa-icon").href=icon;
-      document.getElementById("pwa-manifest").href=URL.createObjectURL(new Blob([JSON.stringify({name:"GGym",short_name:"GGym",start_url:".",display:"standalone",background_color:"#0b0f14",theme_color:"#0b0f14",icons:[{src:icon,sizes:"512x512",type:"image/png"}]})],{type:"application/json"}));
-    })();
+    const KEY = "ggym_simple_schedule_v1";
+    const DAYS = ["Thứ 2", "Thứ 3", "Thứ 4", "Thứ 5", "Thứ 6", "Thứ 7", "Chủ nhật"];
 
-    const USERS_K="ggym_users_v3",SESS_K="ggym_sess_v3",LIMIT=20;
-    const MODES={
-      fat_loss:{label:"Giảm cân / Đốt mỡ",rest:45,note:"Nghỉ ngắn 45s, ưu tiên giữ nhịp tim & thâm hụt calo.",gym:[["Treadmill Walk/Sprint","Tim mạch","4x60s","Lưng thẳng, không tì tay"], ["Goblet Squat","Chân/Mông","4x15","Tạ sát ngực, hạ qua gối"], ["Cable Row","Lưng giữa","3x15","Ép bả vai cuối nhịp"]],home:[["Burpee","Toàn thân","4x45s","Tiếp đất mũi chân"], ["Bodyweight Squat","Chân/Mông","4x20","Gối mở theo mũi chân"], ["Superman Row","Lưng/Mông","3x15","Siết mông 2s"]]},
-      abs:{label:"Lên múi / Core",rest:60,note:"Siết bụng chủ động, kết hợp giảm mỡ tổng thể mới lộ múi.",gym:[["Cable Crunch","Bụng trên","4x15","Gập xương sườn về hông"], ["Hanging Leg Raise","Bụng dưới","3x12","Không văng thân"], ["Ab Wheel","Toàn Core","3x10","Không võng lưng"]],home:[["Reverse Crunch","Bụng dưới","4x15","Cuộn xương chậu"], ["Dead Bug","Core sâu","3x12/bên","Ép lưng sát sàn"], ["RKC Plank","Toàn Core","3x40s","Siết mông & bụng"]]},
-      calisthenics:{label:"Calisthenics",rest:120,note:"Kỹ thuật sạch & bậc tiến hóa (progression).",gym:[["Weighted Pull-up","Xô/Tay","4x8","Ngực chạm xà"], ["Parallel Dip","Ngực/Tay sau","4x10","Vai hạ thấp"], ["Pistol Squat","Chân","3x6/chân","Giữ trục thẳng"]],home:[["Pull-up / Towel Row","Xô/Tay","4x8","Siết lưng trước khi kéo"], ["Pike Push-up","Vai","4x10","Đỉnh đầu xuống giữa tay"], ["Bulgarian Split Squat","Chân/Mông","3x10/chân","Trọng tâm chân trước"]]},
-      hypertrophy:{label:"Tăng cơ (Hypertrophy)",rest:120,note:"Progressive overload: tăng rep trước rồi mới tăng tạ (RIR 1-2).",gym:[["Incline DB Press","Ngực trên","4x10","Hạ tạ 2-3s"], ["Lat Pulldown","Xô","4x12","Kéo về xương đòn"], ["Leg Press","Chân/Mông","4x12","Không khóa gối"]],home:[["Deficit Push-up","Ngực","4x15","Kê tay tăng biên độ"], ["DB/Balô Row","Xô","4x14","Không xoay thân"], ["Tempo Squat","Chân/Mông","4x14","Xuống 3s, giữ 1s"]]},
-      strength:{label:"Sức mạnh (Strength)",rest:180,note:"Nghỉ dài 3 phút, ưu tiên lực đẩy/kéo sạch.",gym:[["Back Squat","Toàn thân","5x4","Brace core chắc"], ["Bench Press","Ngực/Tay sau","5x4","Khóa bả vai"], ["Romanian Deadlift","Đùi sau/Lưng","4x5","Thanh sát đùi"]],home:[["Weighted Split Squat","Chân","5x5","Giữ trục thẳng"], ["Pike / HSPU","Vai/Tay sau","5x5","Khóa khuỷu tay"], ["Single-Leg Hip Thrust","Mông","4x6","Không ưỡn lưng"]]}
-    };
-
-    const $=id=>document.getElementById(id);
-    const getUsers=()=>{let u=[];try{u=JSON.parse(localStorage.getItem(USERS_K)||"[]")}catch{}if(!u.some(x=>x.username==="admin")){u.unshift({username:"admin",pass:"giang2026",name:"NGUYỄN THẾ GIANG",role:"admin",verified:true,banned:false});localStorage.setItem(USERS_K,JSON.stringify(u))}return u};
-    const saveUsers=u=>localStorage.setItem(USERS_K,JSON.stringify(u));
-    const sess=()=>localStorage.getItem(SESS_K)||"";
-    const setSess=v=>v?localStorage.setItem(SESS_K,v):localStorage.removeItem(SESS_K);
-    const svgEx=t=>`<svg viewBox="0 0 90 70" style="width:76px;height:60px;background:#0b0f14;border-radius:10px;border:1px solid #243040;flex-shrink:0"><circle cx="45" cy="20" r="6" fill="#22c55e"><animate attributeName="cy" values="18;38;18" dur="1.5s" repeatCount="indefinite"/></circle><line x1="45" y1="26" x2="45" y2="54" stroke="#eef3f8" stroke-width="4" stroke-linecap="round"/><text x="45" y="66" fill="#8fa0b5" font-size="8" text-anchor="middle">${t.slice(0,10)}</text></svg>`;
-
-    let state={tab:"train",mode:"hypertrophy",place:"gym",timer:null,img:"",authMode:"login",msg:"",aiOut:"Sẵn sàng tư vấn."};
-
-    function startTimer(s){
-      clearInterval(state.timer);let left=s;
-      const tick=()=>{const el=$("t-lbl");if(el)el.textContent=left>0?`Nghỉ: ${String(Math.floor(left/60)).padStart(2,"0")}:${String(left%60).padStart(2,"0")}`:"Xong giờ nghỉ!";if(left<=0){clearInterval(state.timer);if(navigator.vibrate)navigator.vibrate([200,100,200])}left--};
-      tick();state.timer=setInterval(tick,1000);
+    function load() {
+      try {
+        const d = JSON.parse(localStorage.getItem(KEY) || "null");
+        if (d && Array.isArray(d)) return d;
+      } catch {}
+      return DAYS.map(name => ({ name, items: [], note: "" }));
     }
 
-    function render(){
-      const me=getUsers().find(x=>x.username===sess()&&!x.banned);
-      const root=$("root"),nav=$("nav"),navIn=$("nav-in");
-      if(!me){
-        setSess("");nav.classList.add("hide");
-        root.innerHTML=`<div class="card"><div class="brand"><div class="logo">GGym</div><div><h2>GGym</h2><div class="muted">Đa người dùng • Gym & Nhà • AI Coach</div></div></div>
-          <div class="row" style="margin-top:12px"><button id="t-l" class="${state.authMode==="login"?"":"sec"}">Đăng nhập</button><button id="t-r" class="${state.authMode==="reg"?"":"sec"}">Đăng ký</button></div>
-          ${state.authMode==="login"?`<label>Tài khoản</label><input id="u" placeholder="admin hoặc tên bạn"><label>Mật khẩu</label><input id="p" type="password" placeholder="giang2026"><button id="go-l">Vào GGym</button>`:`<label>Tên hiển thị</label><input id="rn"><label>Tài khoản</label><input id="ru"><label>Mật khẩu</label><input id="rp" type="password"><label>Vai trò</label><select id="rr"><option value="member">Member</option><option value="pt">PT</option></select><button id="go-r">Tạo tài khoản</button>`}
-          <div class="err">${state.msg}</div></div>`;
-        $("t-l").onclick=()=>{state.authMode="login";state.msg="";render()};
-        $("t-r").onclick=()=>{state.authMode="reg";state.msg="";render()};
-        if($("go-l"))$("go-l").onclick=()=>{const u=$("u").value.trim().toLowerCase(),p=$("p").value,f=getUsers().find(x=>x.username===u&&x.pass===p);if(!f){state.msg="Sai tài khoản hoặc mật khẩu";return render()}if(f.banned){state.msg="Tài khoản bị khóa";return render()}setSess(f.username);state.msg="";render()};
-        if($("go-r"))$("go-r").onclick=()=>{const name=$("rn").value.trim(),username=$("ru").value.trim().toLowerCase().replace(/\s+/g,""),pass=$("rp").value,role=$("rr").value,us=getUsers();if(!name||!username||pass.length<4){state.msg="Điền đủ thông tin (mật khẩu >= 4 ký tự)";return render()}if(us.some(x=>x.username===username)){state.msg="Tài khoản đã tồn tại";return render()}us.push({username,pass,name,role,verified:false,banned:false});saveUsers(us);setSess(username);state.msg="";render()};
-        return;
-      }
-
-      nav.classList.remove("hide");
-      const tabs=[["train","Lịch tập"],["ai","AI Coach"],["stats","1RM & Log"]];
-      if(me.role==="admin")tabs.push(["admin","Admin"]);
-      navIn.innerHTML=tabs.map(([k,l])=>`<button class="${state.tab===k?"active":""}" data-k="${k}">${l}</button>`).join("");
-      navIn.querySelectorAll("button").forEach(b=>b.onclick=()=>{state.tab=b.dataset.k;render()});
-
-      const top=`<div class="top"><div class="brand"><div class="logo" style="width:40px;height:40px;font-size:11px">GGym</div><div><b>${me.name}</b>${me.verified?'<span class="badge">✓</span>':''}<div class="muted">@${me.username} • ${me.role.toUpperCase()}</div></div></div><button id="out" class="sec" style="width:auto;margin:0;padding:8px 12px">Đăng xuất</button></div>`;
-
-      let body="";
-      if(state.tab==="train"){
-        const m=MODES[state.mode];
-        body=`<div class="card"><div class="row"><div><label>Chế độ</label><select id="m-sel">${Object.entries(MODES).map(([k,v])=>`<option value="${k}" ${state.mode===k?"selected":""}>${v.label}</option>`).join("")}</select></div><div><label>Địa điểm</label><select id="p-sel"><option value="gym" ${state.place==="gym"?"selected":""}>Gym</option><option value="home" ${state.place==="home"?"selected":""}>Ở nhà</option></select></div></div>
-          <div class="muted" style="margin-top:8px">${m.note}</div>
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;gap:8px"><span id="t-lbl" class="pill" style="color:#22c55e;font-weight:700">Nghỉ mặc định: ${m.rest}s</span><button id="save-w" style="width:auto;margin:0;padding:8px 12px">Lưu buổi</button></div>
-          ${m[state.place].map((ex,i)=>`<div class="item"><div style="display:flex;gap:10px;align-items:center">${svgEx(m.label)}<div style="flex:1"><b>${i+1}. ${ex[0]}</b><div class="muted">${ex[1]} • ${ex[2]}</div><div class="muted" style="color:#eef3f8">${ex[3]}</div></div></div><div class="row" style="margin-top:8px"><input placeholder="kg" data-kg="${i}"><input placeholder="RPE" data-rpe="${i}"><button data-r="${m.rest}" style="margin:0;padding:8px">Nghỉ</button></div></div>`).join("")}
-          <div id="w-ok" class="ok"></div></div>`;
-      } else if(state.tab==="ai"){
-        const day=new Date().toISOString().slice(0,10),qk=`ggym_q_${me.username}_${day}`,used=Number(localStorage.getItem(qk)||"0"),unlim=me.verified||me.role==="admin";
-        body=`<div class="card"><h3>AI Coach</h3><div class="muted" style="margin:4px 0 8px">${unlim?"Tích xanh / Admin: Không giới hạn":`Còn ${Math.max(0,LIMIT-used)}/${LIMIT} lượt hôm nay`}</div><input type="file" id="ai-f" accept="image/*" style="padding:8px"><label>Câu hỏi</label><input id="ai-q" placeholder="Đau vai, hết máy, tính bữa ăn..."><button id="ai-go">Gửi</button><div id="ai-out" class="item" style="white-space:pre-line">${state.aiOut}</div></div>`;
-      } else if(state.tab==="stats"){
-        const logs=JSON.parse(localStorage.getItem(`ggym_logs_${me.username}`)||"[]");
-        body=`<div class="card"><h3>Tính 1RM (Epley)</h3><div class="row" style="margin-top:8px"><input id="w" type="number" placeholder="kg"><input id="r" type="number" placeholder="rep"><button id="c1" style="margin:0">Tính</button></div><div id="r1" class="pill" style="margin-top:10px;color:#22c55e">1RM: -- kg</div><h3 style="margin-top:14px">Lịch sử (${logs.length})</h3>${logs.slice(0,10).map(l=>`<div class="item"><b>${l.mode}</b> • ${l.place}<div class="muted">${l.time}</div></div>`).join("")||'<div class="muted" style="margin-top:8px">Chưa có buổi lưu.</div>'}</div>`;
-      } else if(state.tab==="admin"&&me.role==="admin"){
-        const us=getUsers();
-        body=`<div class="card"><h3>Quản trị (${us.length})</h3>${us.map(u=>`<div class="item" style="display:flex;justify-content:space-between;align-items:center;gap:8px"><div><b>${u.name}</b>${u.verified?'<span class="badge">✓</span>':''}<div class="muted">@${u.username} • ${u.role}${u.banned?" • KHÓA":""}</div></div>${u.username==="admin"?'<span class="pill">Admin</span>':`<div style="display:flex;gap:6px"><button class="sec" style="margin:0;padding:6px 8px;font-size:12px" data-v="${u.username}">${u.verified?"Bỏ ✓":"✓"}</button><button class="${u.banned?"sec":"danger"}" style="margin:0;padding:6px 8px;font-size:12px" data-b="${u.username}">${u.banned?"Mở":"Khóa"}</button></div>`}</div>`).join("")}</div>`;
-      }
-
-      root.innerHTML=top+body;
-      $("out").onclick=()=>{clearInterval(state.timer);setSess("");render()};
-      if($("m-sel"))$("m-sel").onchange=e=>{state.mode=e.target.value;render()};
-      if($("p-sel"))$("p-sel").onchange=e=>{state.place=e.target.value;render()};
-      root.querySelectorAll("[data-r]").forEach(b=>b.onclick=()=>startTimer(Number(b.dataset.r)));
-      if($("save-w"))$("save-w").onclick=()=>{const k=`ggym_logs_${me.username}`,logs=JSON.parse(localStorage.getItem(k)||"[]");logs.unshift({time:new Date().toLocaleString("vi-VN"),mode:state.mode,place:state.place});localStorage.setItem(k,JSON.stringify(logs.slice(0,50)));$("w-ok").textContent="Đã lưu buổi tập."};
-      if($("c1"))$("c1").onclick=()=>{const w=parseFloat($("w").value),r=parseInt($("r").value,10);$("r1").textContent=`1RM: ${w&&r?Math.round(w*(1+r/30)):"--"} kg`};
-      if($("ai-f"))$("ai-f").onchange=e=>{const f=e.target.files?.[0];if(!f)return;const fr=new FileReader();fr.onload=()=>state.img=fr.result;fr.readAsDataURL(f)};
-      if($("ai-go"))$("ai-go").onclick=async()=>{const day=new Date().toISOString().slice(0,10),qk=`ggym_q_${me.username}_${day}`,used=Number(localStorage.getItem(qk)||"0"),unlim=me.verified||me.role==="admin";if(!unlim&&used>=LIMIT){state.aiOut="Hết lượt AI hôm nay.";return render()}const q=$("ai-q").value.trim();state.aiOut="Đang xử lý...";render();try{const res=await fetch("/api/ggym-ai",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({prompt:q,mode:state.mode,place:state.place,hasImage:!!state.img,user:me.username})});if(!res.ok)throw 0;const d=await res.json();state.aiOut=d.reply||"OK";}catch{state.aiOut=(state.img?"Đã nhận ảnh (check form/bữa ăn). ":"")+"Gợi ý: giảm 15-20% volume nếu đau khớp, giữ RIR 2. (Gắn GEMINI_API_KEY vào /api/ggym-ai trên Vercel để bật AI thật.)"}if(!unlim)localStorage.setItem(qk,String(used+1));render()};
-      root.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>{const us=getUsers(),t=us.find(x=>x.username===b.dataset.v);if(t)t.verified=!t.verified;saveUsers(us);render()});
-      root.querySelectorAll("[data-b]").forEach(b=>b.onclick=()=>{const us=getUsers(),t=us.find(x=>x.username===b.dataset.b);if(t)t.banned=!t.banned;saveUsers(us);render()});
+    function save(data) {
+      localStorage.setItem(KEY, JSON.stringify(data));
     }
+
+    let data = load();
+
+    function render() {
+      const box = document.getElementById("list");
+      box.innerHTML = "";
+      data.forEach((day, di) => {
+        const card = document.createElement("div");
+        card.className = "card";
+        card.innerHTML = `
+          <div class="day-top">
+            <div class="day-title">${day.name}</div>
+            <button class="sec" style="width:auto;padding:6px 10px;font-size:12px" data-toggle="${di}">+ Tự ghi</button>
+          </div>
+          <div id="form-${di}" style="display:none">
+            <div class="add-row">
+              <input id="inp-${di}" placeholder="Nhập bài tập (vd: Bench Press 4x10 - 60kg)" />
+              <button data-add="${di}">Thêm</button>
+            </div>
+          </div>
+          <div id="items-${di}">
+            ${day.items.length ? day.items.map((it, ii) => `
+              <div class="ex">
+                <div class="ex-left">
+                  <input type="checkbox" ${it.done ? "checked" : ""} data-chk="${di}-${ii}" />
+                  <span class="${it.done ? "done" : ""}">${it.text}</span>
+                </div>
+                <button class="del" data-del="${di}-${ii}">Xóa</button>
+              </div>
+            `).join("") : '<div class="muted" style="margin-top:8px">Chưa có bài tập. Bấm "+ Tự ghi" để thêm.</div>'}
+          </div>
+          <input class="note" data-note="${di}" value="${(day.note || "").replace(/"/g, "&quot;")}" placeholder="Ghi chú ngày này (tùy chọn)..." />
+        `;
+        box.appendChild(card);
+      });
+
+      box.querySelectorAll("[data-toggle]").forEach(btn => {
+        btn.onclick = () => {
+          const di = btn.dataset.toggle;
+          const f = document.getElementById("form-" + di);
+          const open = f.style.display === "none";
+          f.style.display = open ? "block" : "none";
+          if (open) document.getElementById("inp-" + di).focus();
+        };
+      });
+
+      box.querySelectorAll("[data-add]").forEach(btn => {
+        btn.onclick = () => {
+          const di = Number(btn.dataset.add);
+          const inp = document.getElementById("inp-" + di);
+          const text = inp.value.trim();
+          if (!text) return;
+          data[di].items.push({ text, done: false });
+          save(data);
+          render();
+        };
+      });
+
+      box.querySelectorAll("[data-chk]").forEach(chk => {
+        chk.onchange = () => {
+          const [di, ii] = chk.dataset.chk.split("-").map(Number);
+          data[di].items[ii].done = chk.checked;
+          save(data);
+          render();
+        };
+      });
+
+      box.querySelectorAll("[data-del]").forEach(btn => {
+        btn.onclick = () => {
+          const [di, ii] = btn.dataset.del.split("-").map(Number);
+          data[di].items.splice(ii, 1);
+          save(data);
+          render();
+        };
+      });
+
+      box.querySelectorAll("[data-note]").forEach(inp => {
+        inp.oninput = () => {
+          data[Number(inp.dataset.note)].note = inp.value;
+          save(data);
+        };
+      });
+    }
+
     render();
   </script>
 </body>
