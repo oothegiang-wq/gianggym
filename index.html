@@ -4,143 +4,403 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>GGym - Lịch Tập</title>
-  <meta name="theme-color" content="#0b0f14" />
+  <meta name="theme-color" content="#090d16" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="GGym" />
   <style>
-    :root{--bg:#0b0f14;--card:#131a22;--card2:#19232e;--text:#eef3f8;--muted:#8fa0b5;--accent:#22c55e;--danger:#ef4444;--border:#243040}
-    *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-    body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);padding:14px}
-    .wrap{max-width:520px;margin:0 auto;padding-bottom:40px}
-    .head{display:flex;align-items:center;gap:12px;margin-bottom:14px}
-    .logo{width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,#16a34a,#065f46);display:grid;place-items:center;font-weight:900;font-size:12px;color:#fff;flex-shrink:0}
-    .card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:14px;margin-bottom:12px}
-    .day-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
-    .day-title{font-weight:700;font-size:16px}
-    .muted{color:var(--muted);font-size:13px}
-    input,button{border-radius:10px;font-size:14px;border:1px solid var(--border);background:var(--card2);color:var(--text);padding:10px}
-    button{cursor:pointer;font-weight:700;border:none;background:var(--accent);color:#04130a}
-    button.sec{background:var(--card2);color:var(--text);border:1px solid var(--border)}
-    button.del{background:transparent;color:#fca5a5;border:1px solid #ef444444;padding:6px 10px;font-size:12px;width:auto}
-    .add-row{display:flex;gap:8px;margin-top:10px}
-    .add-row input{flex:1}
-    .add-row button{width:auto;padding:10px 14px}
-    .ex{display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--card2);border:1px solid var(--border);border-radius:10px;padding:10px;margin-top:8px}
-    .ex-left{display:flex;align-items:center;gap:10px;flex:1}
-    .ex-left input[type="checkbox"]{width:18px;height:18px;accent-color:var(--accent);margin:0;flex-shrink:0}
-    .done{text-decoration:line-through;color:var(--muted)}
-    .note{width:100%;margin-top:8px;font-size:13px}
+    :root {
+      --bg: #090d16;
+      --surface: #111827;
+      --surface2: #182235;
+      --border: rgba(255, 255, 255, 0.08);
+      --text: #f3f6fc;
+      --muted: #8b9bb4;
+      --accent: #22c55e;
+      --accent-soft: rgba(34, 197, 94, 0.14);
+      --danger: #f87171;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top, #132238 0%, var(--bg) 52%);
+      color: var(--text);
+      min-height: 100vh;
+    }
+    .wrap {
+      max-width: 500px;
+      margin: 0 auto;
+      padding: 18px 14px 48px;
+    }
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .logo {
+      width: 44px; height: 44px; border-radius: 14px;
+      background: linear-gradient(135deg, #22c55e, #059669);
+      display: grid; place-items: center;
+      font-weight: 900; font-size: 12px; color: #03150b;
+      box-shadow: 0 8px 20px rgba(34, 197, 94, 0.25);
+    }
+    .brand-title { font-weight: 800; font-size: 19px; letter-spacing: -0.3px; }
+    .brand-sub { color: var(--muted); font-size: 12px; margin-top: 2px; }
+
+    /* Thanh chọn ngày ngang */
+    .days-bar {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+    .day-pill {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 0;
+      text-align: center;
+      cursor: pointer;
+      transition: 0.18s ease;
+    }
+    .day-pill .d-short { font-size: 12px; font-weight: 700; color: var(--muted); }
+    .day-pill .d-dot {
+      width: 5px; height: 5px; border-radius: 50%;
+      margin: 5px auto 0; background: transparent;
+    }
+    .day-pill.has-items .d-dot { background: var(--accent); opacity: 0.7; }
+    .day-pill.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      box-shadow: 0 6px 16px rgba(34, 197, 94, 0.28);
+    }
+    .day-pill.active .d-short { color: #03150b; }
+    .day-pill.active .d-dot { background: #03150b; opacity: 1; }
+
+    /* Card chính của ngày */
+    .card {
+      background: rgba(17, 24, 39, 0.88);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 16px;
+      margin-bottom: 12px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
+    }
+    .day-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .day-name { font-size: 20px; font-weight: 800; letter-spacing: -0.3px; }
+    .day-stat { color: var(--muted); font-size: 13px; margin-top: 3px; }
+    .btn-add-toggle {
+      background: var(--accent-soft);
+      color: #4ade80;
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      border-radius: 12px;
+      padding: 9px 13px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    /* Thanh tiến độ */
+    .progress-wrap {
+      height: 7px;
+      background: var(--surface2);
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 14px 0 6px;
+    }
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #16a34a, #4ade80);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    /* Form thêm bài */
+    .add-form {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      margin-top: 12px;
+      display: none;
+    }
+    .add-form.open { display: block; }
+    input, textarea {
+      width: 100%;
+      background: #0d1422;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      color: var(--text);
+      padding: 11px 12px;
+      font-size: 14px;
+      font-family: inherit;
+      outline: none;
+    }
+    input:focus, textarea:focus { border-color: rgba(34, 197, 94, 0.55); }
+    .form-row { display: flex; gap: 8px; margin-top: 8px; }
+    .btn-save {
+      flex: 1;
+      background: var(--accent);
+      color: #03150b;
+      border: none;
+      border-radius: 11px;
+      padding: 11px;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    /* Danh sách bài tập */
+    .ex-list { margin-top: 12px; display: flex; flex-direction: column; gap: 8px; }
+    .ex-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      transition: 0.15s ease;
+    }
+    .ex-item.done { opacity: 0.55; }
+    .chk {
+      width: 22px; height: 22px; border-radius: 7px;
+      border: 2px solid #475569;
+      display: grid; place-items: center;
+      cursor: pointer; flex-shrink: 0;
+      font-size: 13px; font-weight: 900; color: #03150b;
+    }
+    .ex-item.done .chk {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+    .ex-info { flex: 1; min-width: 0; }
+    .ex-name { font-size: 15px; font-weight: 700; word-break: break-word; }
+    .ex-item.done .ex-name { text-decoration: line-through; }
+    .ex-detail {
+      display: inline-block;
+      margin-top: 4px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--muted);
+      font-size: 12px;
+    }
+    .btn-del {
+      background: transparent;
+      border: none;
+      color: var(--danger);
+      font-size: 18px;
+      padding: 4px 6px;
+      cursor: pointer;
+      opacity: 0.8;
+    }
+    .empty {
+      text-align: center;
+      padding: 26px 10px;
+      color: var(--muted);
+      font-size: 14px;
+      border: 1px dashed var(--border);
+      border-radius: 14px;
+      margin-top: 12px;
+    }
+
+    /* Ghi chú ngày */
+    .note-label { font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 6px; }
+    textarea { min-height: 76px; resize: vertical; }
+    .reset-row { display: flex; justify-content: flex-end; margin-top: 10px; }
+    .btn-reset {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      border-radius: 10px;
+      padding: 7px 12px;
+      font-size: 12px;
+      cursor: pointer;
+    }
   </style>
 </head>
 <body>
   <div class="wrap">
-    <div class="head">
-      <div class="logo">GGym</div>
-      <div>
-        <div style="font-weight:800;font-size:18px">Lịch Tập GGym</div>
-        <div class="muted">Tự ghi bài tập & tự lưu trên máy</div>
+    <div class="header">
+      <div class="brand">
+        <div class="logo">GGym</div>
+        <div>
+          <div class="brand-title">Lịch Tập GGym</div>
+          <div class="brand-sub">Bấm chọn ngày • Tự ghi & tự lưu</div>
+        </div>
       </div>
     </div>
-    <div id="list"></div>
+
+    <div id="daysBar" class="days-bar"></div>
+    <div id="dayCard" class="card"></div>
+
+    <div class="card">
+      <div class="note-label" id="noteLabel">Ghi chú ngày</div>
+      <textarea id="dayNote" placeholder="Ghi cảm nhận, cân nặng, hoặc mục tiêu hôm nay..."></textarea>
+      <div class="reset-row">
+        <button class="btn-reset" id="btnResetDay">Bỏ tích hết ngày này</button>
+      </div>
+    </div>
   </div>
 
   <script>
-    const KEY = "ggym_simple_schedule_v1";
-    const DAYS = ["Thứ 2", "Thứ 3", "Thứ 4", "Thứ 5", "Thứ 6", "Thứ 7", "Chủ nhật"];
+    const KEY = "ggym_clean_v2";
+    const DAYS = [
+      { short: "T2", full: "Thứ 2" },
+      { short: "T3", full: "Thứ 3" },
+      { short: "T4", full: "Thứ 4" },
+      { short: "T5", full: "Thứ 5" },
+      { short: "T6", full: "Thứ 6" },
+      { short: "T7", full: "Thứ 7" },
+      { short: "CN", full: "Chủ nhật" }
+    ];
 
-    function load() {
+    function loadData() {
       try {
         const d = JSON.parse(localStorage.getItem(KEY) || "null");
-        if (d && Array.isArray(d)) return d;
+        if (Array.isArray(d) && d.length === 7) return d;
       } catch {}
-      return DAYS.map(name => ({ name, items: [], note: "" }));
+      return DAYS.map(() => ({ items: [], note: "" }));
     }
 
-    function save(data) {
+    function saveData() {
       localStorage.setItem(KEY, JSON.stringify(data));
     }
 
-    let data = load();
+    // Tự chọn đúng ngày hôm nay (T2 = 0 ... CN = 6)
+    const jsDay = new Date().getDay();
+    let activeIdx = jsDay === 0 ? 6 : jsDay - 1;
+    let formOpen = false;
+    let data = loadData();
+
+    function escapeHtml(str) {
+      return (str || "").replace(/[&<>"']/g, m => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[m]));
+    }
 
     function render() {
-      const box = document.getElementById("list");
-      box.innerHTML = "";
-      data.forEach((day, di) => {
-        const card = document.createElement("div");
-        card.className = "card";
-        card.innerHTML = `
-          <div class="day-top">
-            <div class="day-title">${day.name}</div>
-            <button class="sec" style="width:auto;padding:6px 10px;font-size:12px" data-toggle="${di}">+ Tự ghi</button>
+      // 1. Thanh 7 ngày
+      const bar = document.getElementById("daysBar");
+      bar.innerHTML = DAYS.map((d, i) => `
+        <div class="day-pill ${i === activeIdx ? "active" : ""} ${data[i].items.length ? "has-items" : ""}" data-i="${i}">
+          <div class="d-short">${d.short}</div>
+          <div class="d-dot"></div>
+        </div>
+      `).join("");
+      bar.querySelectorAll(".day-pill").forEach(el => {
+        el.onclick = () => {
+          activeIdx = Number(el.dataset.i);
+          formOpen = false;
+          render();
+        };
+      });
+
+      // 2. Nội dung ngày đang chọn
+      const day = data[activeIdx];
+      const total = day.items.length;
+      const done = day.items.filter(x => x.done).length;
+      const pct = total ? Math.round((done / total) * 100) : 0;
+
+      const card = document.getElementById("dayCard");
+      card.innerHTML = `
+        <div class="day-head">
+          <div>
+            <div class="day-name">${DAYS[activeIdx].full}</div>
+            <div class="day-stat">${total ? `Hoàn thành ${done}/${total} bài (${pct}%)` : "Chưa có bài tập nào"}</div>
           </div>
-          <div id="form-${di}" style="display:none">
-            <div class="add-row">
-              <input id="inp-${di}" placeholder="Nhập bài tập (vd: Bench Press 4x10 - 60kg)" />
-              <button data-add="${di}">Thêm</button>
-            </div>
+          <button class="btn-add-toggle" id="btnToggle">${formOpen ? "Đóng" : "+ Tự ghi"}</button>
+        </div>
+
+        <div class="progress-wrap"><div class="progress-bar" style="width:${pct}%"></div></div>
+
+        <div class="add-form ${formOpen ? "open" : ""}" id="addForm">
+          <input id="exName" placeholder="Tên bài (vd: Bench Press, Squat, Chạy bộ)" />
+          <div class="form-row">
+            <input id="exDetail" placeholder="Hiệp x Rep / Tạ (vd: 4x10 - 60kg)" />
+            <button class="btn-save" id="btnAdd" style="flex:0 0 88px;">Lưu</button>
           </div>
-          <div id="items-${di}">
-            ${day.items.length ? day.items.map((it, ii) => `
-              <div class="ex">
-                <div class="ex-left">
-                  <input type="checkbox" ${it.done ? "checked" : ""} data-chk="${di}-${ii}" />
-                  <span class="${it.done ? "done" : ""}">${it.text}</span>
+        </div>
+
+        ${total ? `
+          <div class="ex-list">
+            ${day.items.map((it, idx) => `
+              <div class="ex-item ${it.done ? "done" : ""}">
+                <div class="chk" data-chk="${idx}">${it.done ? "✓" : ""}</div>
+                <div class="ex-info">
+                  <div class="ex-name">${escapeHtml(it.name)}</div>
+                  ${it.detail ? `<div class="ex-detail">${escapeHtml(it.detail)}</div>` : ""}
                 </div>
-                <button class="del" data-del="${di}-${ii}">Xóa</button>
+                <button class="btn-del" data-del="${idx}" title="Xóa">×</button>
               </div>
-            `).join("") : '<div class="muted" style="margin-top:8px">Chưa có bài tập. Bấm "+ Tự ghi" để thêm.</div>'}
+            `).join("")}
           </div>
-          <input class="note" data-note="${di}" value="${(day.note || "").replace(/"/g, "&quot;")}" placeholder="Ghi chú ngày này (tùy chọn)..." />
-        `;
-        box.appendChild(card);
-      });
+        ` : `<div class="empty">Ngày này đang trống.<br>Bấm <b>+ Tự ghi</b> để thêm bài tập.</div>`}
+      `;
 
-      box.querySelectorAll("[data-toggle]").forEach(btn => {
-        btn.onclick = () => {
-          const di = btn.dataset.toggle;
-          const f = document.getElementById("form-" + di);
-          const open = f.style.display === "none";
-          f.style.display = open ? "block" : "none";
-          if (open) document.getElementById("inp-" + di).focus();
+      document.getElementById("btnToggle").onclick = () => {
+        formOpen = !formOpen;
+        render();
+        if (formOpen) document.getElementById("exName").focus();
+      };
+
+      const btnAdd = document.getElementById("btnAdd");
+      if (btnAdd) {
+        btnAdd.onclick = () => {
+          const name = document.getElementById("exName").value.trim();
+          const detail = document.getElementById("exDetail").value.trim();
+          if (!name) return;
+          day.items.push({ name, detail, done: false });
+          saveData();
+          formOpen = false;
+          render();
         };
-      });
+      }
 
-      box.querySelectorAll("[data-add]").forEach(btn => {
-        btn.onclick = () => {
-          const di = Number(btn.dataset.add);
-          const inp = document.getElementById("inp-" + di);
-          const text = inp.value.trim();
-          if (!text) return;
-          data[di].items.push({ text, done: false });
-          save(data);
+      card.querySelectorAll("[data-chk]").forEach(el => {
+        el.onclick = () => {
+          const i = Number(el.dataset.chk);
+          day.items[i].done = !day.items[i].done;
+          saveData();
           render();
         };
       });
 
-      box.querySelectorAll("[data-chk]").forEach(chk => {
-        chk.onchange = () => {
-          const [di, ii] = chk.dataset.chk.split("-").map(Number);
-          data[di].items[ii].done = chk.checked;
-          save(data);
+      card.querySelectorAll("[data-del]").forEach(el => {
+        el.onclick = () => {
+          const i = Number(el.dataset.del);
+          day.items.splice(i, 1);
+          saveData();
           render();
         };
       });
 
-      box.querySelectorAll("[data-del]").forEach(btn => {
-        btn.onclick = () => {
-          const [di, ii] = btn.dataset.del.split("-").map(Number);
-          data[di].items.splice(ii, 1);
-          save(data);
-          render();
-        };
-      });
+      // 3. Ghi chú
+      document.getElementById("noteLabel").textContent = `Ghi chú ${DAYS[activeIdx].full}`;
+      const noteEl = document.getElementById("dayNote");
+      noteEl.value = day.note || "";
+      noteEl.oninput = () => {
+        day.note = noteEl.value;
+        saveData();
+      };
 
-      box.querySelectorAll("[data-note]").forEach(inp => {
-        inp.oninput = () => {
-          data[Number(inp.dataset.note)].note = inp.value;
-          save(data);
-        };
-      });
+      document.getElementById("btnResetDay").onclick = () => {
+        day.items.forEach(it => it.done = false);
+        saveData();
+        render();
+      };
     }
 
     render();
